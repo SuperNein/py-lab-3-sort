@@ -3,8 +3,8 @@ from functools import lru_cache
 
 def factorial(n: int) -> int:
     """
-    Iterative factorial of a natural number.
-    :param n:   natural number
+    Iterative factorial of a number.
+    :param n:   positive number or 0
     :return:   factorial of n
     """
     if n < 0: raise ValueError
@@ -14,11 +14,12 @@ def factorial(n: int) -> int:
         res *= i
     return res
 
+
 @lru_cache(maxsize=None)
 def factorial_recursive(n: int) -> int:
     """
-    Recursive factorial of a natural number.
-    :param n:   natural number
+    Recursive factorial of a number.
+    :param n:   positive number or 0
     :return:   factorial of n
     """
     if n < 0: raise ValueError
@@ -28,7 +29,7 @@ def factorial_recursive(n: int) -> int:
 def fibo(n: int) -> int:
     """
     Iterative n fibonacci number.
-    :param n:   natural number
+    :param n:   positive number or 0
     :return:   n fibonacci number
     """
     if n < 0: raise ValueError
@@ -45,7 +46,7 @@ def fibo(n: int) -> int:
 def fibo_recursive(n: int) -> int:
     """
     Recursive n fibonacci number.
-    :param n:   natural number
+    :param n:   positive number or 0
     :return:   n fibonacci number
     """
     if n < 0: raise ValueError
