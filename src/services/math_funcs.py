@@ -23,7 +23,7 @@ def factorial_recursive(n: int) -> int:
     :return:   factorial of n
     """
     if n < 0: raise ValueError
-    return 1 if n == 0 else n * factorial(n - 1)
+    return 1 if n == 0 else n * factorial_recursive(n - 1)
 
 
 def fibo(n: int) -> int:
