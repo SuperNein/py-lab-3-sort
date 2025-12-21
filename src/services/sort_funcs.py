@@ -1,0 +1,18 @@
+from typing import List
+
+
+def bubble_sort(a: List[int]) -> List[int]:
+    """
+    Sort a list of numbers using bubble sort.
+    :param a:   list of numbers to sort
+    :return:   sorted list of numbers
+    """
+    if any((not isinstance(x, int)) for x in a):
+        raise TypeError
+
+    lst = a.copy()
+    for i in range(len(lst)):
+        for j in range(len(lst) - 1):
+            if lst[j] > lst[j + 1]:
+                lst[j], lst[j + 1] = lst[j + 1], lst[j]
+    return lst

@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from typing import List
 
 
 class ConsoleServiceBase(ABC):
@@ -14,4 +15,10 @@ class ConsoleServiceBase(ABC):
             self,
             num: int,
             is_recursive: bool,
+    ) -> str: ...
+
+    @abstractmethod
+    def bubble(
+            self,
+            lst: List[int],
     ) -> str: ...

@@ -1,8 +1,9 @@
 from logging import Logger
+from typing import List
 
 from src.services.base import ConsoleServiceBase
 from src.common.constants import MATH_FUNCS_NUM_LIMIT
-from src.services import math_funcs
+from src.services import math_funcs, sort_funcs
 
 
 class ConsoleService(ConsoleServiceBase):
@@ -49,3 +50,13 @@ class ConsoleService(ConsoleServiceBase):
         else:
             self._logger.info(f"Find fibonacci of number {num} recursively")
             return str(math_funcs.fibo(num)) + "\n"
+
+
+    def bubble(
+            self,
+            lst: List[int],
+    ) -> str:
+        result = sort_funcs.bubble_sort(lst)
+        return " ".join([str(x) for x in result]) + "\n"
+
+

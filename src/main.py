@@ -1,6 +1,7 @@
 import logging
 import sys
 from shlex import split as shlex_split
+from typing import List
 
 import typer
 from typer import Typer, Context
@@ -110,6 +111,22 @@ def fibo(
     with cli_error_handler(ctx):
         container: Container = get_container()
         data = container.console_service.fibo(num, recursive)
+        sys.stdout.write(data)
+
+
+@app.command()
+def bubble(
+        ctx: Context,
+        nums: List[int] = typer.Argument(
+            ..., help="Integers for sorting"
+        ),
+) -> None:
+    """
+    Sort integers using bubble sort.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.bubble(nums)
         sys.stdout.write(data)
 
 
