@@ -146,5 +146,21 @@ def quick(
         sys.stdout.write(data)
 
 
+@app.command()
+def count(
+        ctx: Context,
+        nums: List[int] = typer.Argument(
+            ..., help="Integers for sorting"
+        ),
+) -> None:
+    """
+    Sort integers using count sort.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.count(nums)
+        sys.stdout.write(data)
+
+
 if __name__ == "__main__":
     app()

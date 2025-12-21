@@ -64,5 +64,13 @@ class ConsoleService(ConsoleServiceBase):
             self,
             lst: List[int],
     ) -> str:
-        result = sort_funcs.bubble_sort(lst)
+        result = sort_funcs.quick_sort(lst)
+        return " ".join([str(x) for x in result]) + "\n"
+
+
+    def count(
+            self,
+            lst: List[int],
+    ) -> str:
+        result = sort_funcs.counting_sort(lst)
         return " ".join([str(x) for x in result]) + "\n"

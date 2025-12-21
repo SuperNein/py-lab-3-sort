@@ -28,3 +28,9 @@ class ConsoleServiceBase(ABC):
             self,
             lst: List[int],
     ) -> str: ...
+
+    @abstractmethod
+    def count(
+            self,
+            lst: List[int],
+    ) -> str: ...
