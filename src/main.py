@@ -1,5 +1,5 @@
 import logging
-import os
+import sys
 from shlex import split as shlex_split
 
 import typer
@@ -8,6 +8,7 @@ from typer import Typer, Context
 from src.common.config import LOGGING_CONFIG
 from src.dependencies.container import Container
 from src.services.console import ConsoleService
+from src.services.cli_errors import cli_error_handler
 
 _logger = None
 _container = None
@@ -72,6 +73,44 @@ def exit_cmd(
     Exit an interactive session.
     """
     pass
+
+
+@app.command()
+def fact(
+        ctx: Context,
+        num: int = typer.Argument(
+            ..., help="Positive number or 0"
+        ),
+        recursive: bool = typer.Option(
+            False, "-r", help="Find factorial recursively"
+        ),
+) -> None:
+    """
+    Find the factorial of a given non-negative int.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.fact(num, recursive)
+        sys.stdout.write(data)
+
+
+@app.command()
+def fibo(
+        ctx: Context,
+        num: int = typer.Argument(
+            ..., help="Positive number or 0"
+        ),
+        recursive: bool = typer.Option(
+            False, "-r", help="Find fibonacci number recursively"
+        ),
+) -> None:
+    """
+    Find the non-negative int fibonacci number.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.fibo(num, recursive)
+        sys.stdout.write(data)
 
 
 if __name__ == "__main__":
