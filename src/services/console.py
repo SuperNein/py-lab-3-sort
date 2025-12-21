@@ -1,8 +1,51 @@
 from logging import Logger
 
 from src.services.base import ConsoleServiceBase
+from src.common.constants import MATH_FUNCS_NUM_LIMIT
+from src.services import math_funcs
 
 
 class ConsoleService(ConsoleServiceBase):
     def __init__(self, logger: Logger):
         self._logger = logger
+
+    def fact(
+            self,
+            num: int,
+            is_recursive: bool,
+    ) -> str:
+        if num < 0:
+            self._logger.error(f"Entered negative number for factorial: {num}")
+            raise ValueError('number must be positive or 0')
+
+        if num > MATH_FUNCS_NUM_LIMIT:
+            self._logger.error(f"Number for factorial bigger than limit: {num} > {MATH_FUNCS_NUM_LIMIT}")
+            raise ValueError('number too big')
+
+        if is_recursive:
+            self._logger.info(f"Find factorial of number {num}")
+            return str(math_funcs.factorial_recursive(num)) + "\n"
+        else:
+            self._logger.info(f"Find factorial of number {num} recursively")
+            return str(math_funcs.factorial(num)) + "\n"
+
+
+    def fibo(
+            self,
+            num: int,
+            is_recursive: bool,
+    ) -> str:
+        if num < 0:
+            self._logger.error(f"Entered negative number for fibonacci: {num}")
+            raise ValueError('number must be positive or 0')
+
+        if num > MATH_FUNCS_NUM_LIMIT:
+            self._logger.error(f"Number for fibonacci bigger than limit: {num} > {MATH_FUNCS_NUM_LIMIT}")
+            raise ValueError('number too big')
+
+        if is_recursive:
+            self._logger.info(f"Find fibonacci of number {num}")
+            return str(math_funcs.fibo_recursive(num)) + "\n"
+        else:
+            self._logger.info(f"Find fibonacci of number {num} recursively")
+            return str(math_funcs.fibo(num)) + "\n"

@@ -2,4 +2,16 @@ from abc import ABC, abstractmethod
 
 
 class ConsoleServiceBase(ABC):
-    pass
+    @abstractmethod
+    def fact(
+            self,
+            num: int,
+            is_recursive: bool,
+    ) -> str: ...
+
+    @abstractmethod
+    def fibo(
+            self,
+            num: int,
+            is_recursive: bool,
+    ) -> str: ...
