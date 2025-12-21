@@ -22,3 +22,9 @@ class ConsoleServiceBase(ABC):
             self,
             lst: List[int],
     ) -> str: ...
+
+    @abstractmethod
+    def quick(
+            self,
+            lst: List[int],
+    ) -> str: ...

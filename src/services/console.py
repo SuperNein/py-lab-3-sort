@@ -60,3 +60,9 @@ class ConsoleService(ConsoleServiceBase):
         return " ".join([str(x) for x in result]) + "\n"
 
 
+    def quick(
+            self,
+            lst: List[int],
+    ) -> str:
+        result = sort_funcs.bubble_sort(lst)
+        return " ".join([str(x) for x in result]) + "\n"

@@ -130,5 +130,21 @@ def bubble(
         sys.stdout.write(data)
 
 
+@app.command()
+def quick(
+        ctx: Context,
+        nums: List[int] = typer.Argument(
+            ..., help="Integers for sorting"
+        ),
+) -> None:
+    """
+    Sort integers using quick sort.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.quick(nums)
+        sys.stdout.write(data)
+
+
 if __name__ == "__main__":
     app()
