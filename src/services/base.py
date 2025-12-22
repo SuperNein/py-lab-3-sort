@@ -41,3 +41,10 @@ class ConsoleServiceBase(ABC):
             lst: List[int],
             base: int,
     ) -> str: ...
+
+    @abstractmethod
+    def bucket(
+            self,
+            lst: List[float],
+            buckets: int | None,
+    ) -> str: ...

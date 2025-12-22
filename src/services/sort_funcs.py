@@ -8,7 +8,7 @@ def bubble_sort(a: List[int]) -> List[int]:
     :return:   sorted list of numbers
     """
     if any((not isinstance(x, int)) for x in a):
-        raise TypeError
+        raise TypeError(f"expected list of int objects")
 
     lst = a.copy()
     for i in range(len(lst)):
@@ -25,7 +25,7 @@ def quick_sort(a: List[int]) -> List[int]:
     :return:   sorted list of numbers
     """
     if any((not isinstance(x, int)) for x in a):
-        raise TypeError
+        raise TypeError(f"expected list of int objects")
 
     lst = a.copy()
 
@@ -51,7 +51,7 @@ def counting_sort(a: List[int]) -> List[int]:
         return []
 
     if any((not isinstance(x, int)) for x in a):
-        raise TypeError
+        raise TypeError(f"expected list of int objects")
 
     min_val = min(a)
     max_val = max(a)
@@ -74,7 +74,7 @@ def radix_sort(a: List[int], base: int = 10) -> List[int]:
     :return:   sorted list of numbers
     """
     if any((not isinstance(x, int)) for x in a):
-        raise TypeError
+        raise TypeError(f"expected list of int objects")
 
     lst = a.copy()
 
@@ -92,11 +92,55 @@ def radix_sort(a: List[int], base: int = 10) -> List[int]:
     return lst
 
 
-def bucket_sort(a: List[float], buckets: int | None = None) -> List[float]:
-    """Bucket sort: предполагается равномерное распределение на [0, 1).
-    Если нет — добавьте нормализацию.
+def _insertion_sort(bucket):
     """
-    raise NotImplementedError
+    Sort given bucket using insertion sort for bucket sort.
+    :param bucket:   bucket from bucket sort
+    :return:
+    """
+    for i in range(1, len(bucket)):
+        key = bucket[i]
+        j = i - 1
+
+        while j >= 0 and bucket[j] > key:
+            bucket[j + 1] = bucket[j]
+            j -= 1
+        bucket[j + 1] = key
+
+
+def bucket_sort(a: List[float], buckets: int | None = None) -> List[float]:
+    """
+    Sort a list of numbers using bucket sort.
+    :param a:   list of numbers in range [0, 1) to sort
+    :param buckets:   number of buckets. len(a) if None
+    :return:   sorted list of numbers
+    """
+    if not all(isinstance(x, (int, float)) for x in a):
+        raise TypeError(f"expected list of float objects")
+
+    if not a:
+        return []
+
+    if buckets is None:
+        buckets = len(a)
+
+    bucket_list = [[] for _ in range(buckets)]
+
+    for num in a:
+        if not (0 <= num < 1):
+            raise ValueError(f"expected floats in range [0, 1), got {num}")
+        index = int(num * buckets)
+        if index == buckets:
+            index = buckets - 1
+        bucket_list[index].append(num)
+
+    result = []
+    for bucket in bucket_list:
+        if bucket:
+            _insertion_sort(bucket)
+            result.extend(bucket)
+
+    return result
 
 
 def heap_sort(a: List[int]) -> List[int]:

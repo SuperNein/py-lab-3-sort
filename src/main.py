@@ -181,5 +181,24 @@ def radix(
         sys.stdout.write(data)
 
 
+@app.command()
+def bucket(
+        ctx: Context,
+        nums: List[float] = typer.Argument(
+            ..., help="Floats in range [0, 1) for sorting"
+        ),
+        buckets: int | None = typer.Option(
+            None, "--buckets", "-b", help="Number of buckets"
+        ),
+) -> None:
+    """
+    Sort integers using bucket sort.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.bucket(nums, buckets)
+        sys.stdout.write(data)
+
+
 if __name__ == "__main__":
     app()

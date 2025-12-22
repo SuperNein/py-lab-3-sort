@@ -84,6 +84,20 @@ class ConsoleService(ConsoleServiceBase):
             lst: List[int],
             base: int,
     ) -> str:
-        result = sort_funcs.radix_sort(lst)
+        result = sort_funcs.radix_sort(lst, base)
         self._logger.info(f"Sort {lst} using radix sort")
+        return " ".join([str(x) for x in result]) + "\n"
+
+
+    def bucket(
+            self,
+            lst: List[float],
+            buckets: int | None,
+    ) -> str:
+        if any(not (0 <= x < 1) for x in lst):
+            self._logger.error(f"One of element of {lst} not in range [0, 1)")
+            raise ValueError("numbers for sorting not in range [0, 1)")
+
+        result = sort_funcs.bucket_sort(lst, buckets)
+        self._logger.info(f"Sort {lst} using bucket sort")
         return " ".join([str(x) for x in result]) + "\n"
