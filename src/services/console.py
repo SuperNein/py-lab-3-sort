@@ -193,40 +193,57 @@ class ConsoleService(ConsoleServiceBase):
 
     def stack(
             self,
-            num: int | None,
             action: Literal[
-                StackActions.push,
                 StackActions.pop,
                 StackActions.peek,
                 StackActions.is_empty,
                 StackActions.len,
                 StackActions.min,
-            ],
+            ] | None,
+            num: int | None,
     ) -> str:
         if isinstance(num, int):
             self._stack.push(num)
+            self._logger.info(f"Push {num} to stack")
+
+        elif action is None:
+            action = StackActions.peek
 
         match action:
-            case StackActions.push:
+            case None:
                 return ""
 
             case StackActions.pop:
                 if self._stack.is_empty():
+                    self._logger.error(f"Tried to pop element from empty stack")
                     raise IndexError("stack is empty")
-                return self._normalize_return(self._stack.pop())
+
+                res = self._stack.pop()
+                self._logger.info(f"Pop {res} from stack")
+                return self._normalize_return(res)
 
             case StackActions.peek:
                 if self._stack.is_empty():
+                    self._logger.error(f"Try to return peek element from empty stack")
                     raise IndexError("stack is empty")
-                return self._normalize_return(self._stack.peek())
+                res = self._stack.peek()
+                self._logger.info(f"Peek of stack: {res}")
+                return self._normalize_return(res)
 
             case StackActions.is_empty:
-                return self._normalize_return(self._stack.is_empty())
+                res = self._stack.is_empty()
+                self._logger.info(f"Return is stack empty: {res}")
+                return self._normalize_return(res)
 
             case StackActions.len:
-                return self._normalize_return(len(self._stack))
+                res = len(self._stack)
+                self._logger.info(f"Return len of stack: {res}")
+                return self._normalize_return(res)
 
             case StackActions.min:
                 if self._stack.is_empty():
+                    self._logger.error(f"Try to return min element from empty stack")
                     raise IndexError("stack is empty")
-                return self._normalize_return(self._stack.min())
+                res = self._stack.min()
+                self._logger.info(f"Minimal element of stack: {res}")
+                return self._normalize_return(res)

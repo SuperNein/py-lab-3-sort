@@ -244,11 +244,11 @@ def heap(
 @app.command()
 def stack(
         ctx: Context,
-        num: int = typer.Argument(
-            None, help="Integer to push to stack"
+        action: StackActions = typer.Argument(
+            None, help="Action with stack"
         ),
-        action: StackActions = typer.Option(
-            StackActions.push, "-a", "--action", help="Action with stack"
+        push: int = typer.Option(
+            None, "-p", "--push", help="Integer to push to stack"
         ),
 ) -> None:
     """
@@ -256,7 +256,7 @@ def stack(
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.stack(num, action)
+        data = container.console_service.stack(action, push)
         sys.stdout.write(data)
 
 

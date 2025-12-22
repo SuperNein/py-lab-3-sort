@@ -68,13 +68,12 @@ class ConsoleServiceBase(ABC):
     @abstractmethod
     def stack(
             self,
-            num: int | None,
             action: Literal[
-                StackActions.push,
                 StackActions.pop,
                 StackActions.peek,
                 StackActions.is_empty,
                 StackActions.len,
                 StackActions.min,
-            ],
+            ] | None,
+            num: int | None,
     ) -> str: ...
