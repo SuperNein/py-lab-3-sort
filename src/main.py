@@ -86,13 +86,16 @@ def fact(
         recursive: bool = typer.Option(
             False, "-r", help="Find factorial recursively"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Find the factorial of a given non-negative int.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.fact(num, recursive)
+        data = container.console_service.fact(num, recursive, time)
         sys.stdout.write(data)
 
 
@@ -105,13 +108,16 @@ def fibo(
         recursive: bool = typer.Option(
             False, "-r", help="Find fibonacci number recursively"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Find the non-negative int fibonacci number.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.fibo(num, recursive)
+        data = container.console_service.fibo(num, recursive, time)
         sys.stdout.write(data)
 
 
@@ -121,13 +127,16 @@ def bubble(
         nums: List[int] = typer.Argument(
             ..., help="Integers for sorting"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using bubble sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.bubble(nums)
+        data = container.console_service.bubble(nums, time)
         sys.stdout.write(data)
 
 
@@ -137,13 +146,16 @@ def quick(
         nums: List[int] = typer.Argument(
             ..., help="Integers for sorting"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using quick sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.quick(nums)
+        data = container.console_service.quick(nums, time)
         sys.stdout.write(data)
 
 
@@ -153,13 +165,16 @@ def count(
         nums: List[int] = typer.Argument(
             ..., help="Integers for sorting"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using count sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.count(nums)
+        data = container.console_service.count(nums, time)
         sys.stdout.write(data)
 
 
@@ -172,13 +187,16 @@ def radix(
         base: int = typer.Option(
             10, "--base", "-b", help="Base number"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using radix sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.radix(nums, base)
+        data = container.console_service.radix(nums, base, time)
         sys.stdout.write(data)
 
 
@@ -191,13 +209,16 @@ def bucket(
         buckets: int | None = typer.Option(
             None, "--buckets", "-b", help="Number of buckets"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using bucket sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.bucket(nums, buckets)
+        data = container.console_service.bucket(nums, buckets, time)
         sys.stdout.write(data)
 
 
@@ -207,13 +228,16 @@ def heap(
         nums: List[int] = typer.Argument(
             ..., help="Integers for sorting"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Sort integers using heap sort.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.heap(nums)
+        data = container.console_service.heap(nums, time)
         sys.stdout.write(data)
 
 
