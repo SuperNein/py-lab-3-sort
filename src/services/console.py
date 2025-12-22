@@ -6,6 +6,7 @@ from src.services.base import ConsoleServiceBase
 from src.common.constants import MATH_FUNCS_NUM_LIMIT
 from src.services import math_funcs, sort_funcs
 from src.services.stack import Stack
+from src.services.benchmark import timeit_once
 
 
 class ConsoleService(ConsoleServiceBase):
@@ -17,6 +18,7 @@ class ConsoleService(ConsoleServiceBase):
             self,
             num: int,
             is_recursive: bool,
+            time: bool,
     ) -> str:
         if num < 0:
             self._logger.error(f"Entered negative number for factorial: {num}")
@@ -27,17 +29,28 @@ class ConsoleService(ConsoleServiceBase):
             raise ValueError('number too big')
 
         if is_recursive:
-            self._logger.info(f"Find factorial of number {num}")
-            return str(math_funcs.factorial_recursive(num)) + "\n"
+            if time:
+                self._logger.info(f"<time> Find factorial of number {num} recursively")
+                res = timeit_once(math_funcs.factorial_recursive, num)
+            else:
+                self._logger.info(f"Find factorial of number {num} recursively")
+                res = math_funcs.factorial_recursive(num)
         else:
-            self._logger.info(f"Find factorial of number {num} recursively")
-            return str(math_funcs.factorial(num)) + "\n"
+            if time:
+                self._logger.info(f"<time> Find factorial of number {num}")
+                res = timeit_once(math_funcs.factorial, num)
+            else:
+                self._logger.info(f"Find factorial of number {num}")
+                res = math_funcs.factorial(num)
+
+        return f"{res}{' ms' * time}\n"
 
 
     def fibo(
             self,
             num: int,
             is_recursive: bool,
+            time: bool,
     ) -> str:
         if num < 0:
             self._logger.error(f"Entered negative number for fibonacci: {num}")
@@ -48,11 +61,21 @@ class ConsoleService(ConsoleServiceBase):
             raise ValueError('number too big')
 
         if is_recursive:
-            self._logger.info(f"Find fibonacci of number {num}")
-            return str(math_funcs.fibo_recursive(num)) + "\n"
+            if time:
+                self._logger.info(f"<time> Find fibonacci of number {num} recursively")
+                res = timeit_once(math_funcs.fibo_recursive, num)
+            else:
+                self._logger.info(f"Find fibonacci of number {num} recursively")
+                res = math_funcs.fibo_recursive(num)
         else:
-            self._logger.info(f"Find fibonacci of number {num} recursively")
-            return str(math_funcs.fibo(num)) + "\n"
+            if time:
+                self._logger.info(f"<time> Find fibonacci of number {num}")
+                res = timeit_once(math_funcs.fibo, num)
+            else:
+                self._logger.info(f"Find fibonacci of number {num}")
+                res = math_funcs.fibo(num)
+
+        return f"{res}{' ms' * time}\n"
 
 
     def bubble(

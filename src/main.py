@@ -86,13 +86,16 @@ def fact(
         recursive: bool = typer.Option(
             False, "-r", help="Find factorial recursively"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Find the factorial of a given non-negative int.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.fact(num, recursive)
+        data = container.console_service.fact(num, recursive, time)
         sys.stdout.write(data)
 
 
@@ -105,13 +108,16 @@ def fibo(
         recursive: bool = typer.Option(
             False, "-r", help="Find fibonacci number recursively"
         ),
+        time: bool = typer.Option(
+            False, "-t", "--time", help="Time of algorithm working"
+        ),
 ) -> None:
     """
     Find the non-negative int fibonacci number.
     """
     with cli_error_handler(ctx):
         container: Container = get_container()
-        data = container.console_service.fibo(num, recursive)
+        data = container.console_service.fibo(num, recursive, time)
         sys.stdout.write(data)
 
 

@@ -10,6 +10,7 @@ class ConsoleServiceBase(ABC):
             self,
             num: int,
             is_recursive: bool,
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
@@ -17,6 +18,7 @@ class ConsoleServiceBase(ABC):
             self,
             num: int,
             is_recursive: bool,
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
