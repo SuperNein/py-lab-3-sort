@@ -1,5 +1,5 @@
 from logging import Logger
-from typing import List, Literal
+from typing import List, Literal, Any, Callable
 
 from src.enums.stack_actions import StackActions
 from src.services.base import ConsoleServiceBase
@@ -13,6 +13,25 @@ class ConsoleService(ConsoleServiceBase):
     def __init__(self, logger: Logger):
         self._logger = logger
         self._stack: Stack = Stack()
+
+    def _execute_with_timing(
+            self,
+            func: Callable,
+            *args,
+            time: bool = False,
+            log_message: str = "",
+    ) -> Any:
+        if time:
+            self._logger.info("<time> " + log_message)
+            res = timeit_once(func, *args)
+        else:
+            self._logger.info(log_message)
+            res = func(*args)
+        return res
+
+    def _normalize_return(self, out: str = "", time: bool = False):
+        return out + " ms" * time + "\n"
+
 
     def fact(
             self,
@@ -29,21 +48,21 @@ class ConsoleService(ConsoleServiceBase):
             raise ValueError('number too big')
 
         if is_recursive:
-            if time:
-                self._logger.info(f"<time> Find factorial of number {num} recursively")
-                res = timeit_once(math_funcs.factorial_recursive, num)
-            else:
-                self._logger.info(f"Find factorial of number {num} recursively")
-                res = math_funcs.factorial_recursive(num)
+            res = self._execute_with_timing(
+                math_funcs.factorial_recursive,
+                num,
+                time=time,
+                log_message=f"Find factorial of number {num} recursively",
+            )
         else:
-            if time:
-                self._logger.info(f"<time> Find factorial of number {num}")
-                res = timeit_once(math_funcs.factorial, num)
-            else:
-                self._logger.info(f"Find factorial of number {num}")
-                res = math_funcs.factorial(num)
+            res = self._execute_with_timing(
+                math_funcs.factorial,
+                num,
+                time=time,
+                log_message=f"Find factorial of number {num}",
+            )
 
-        return f"{res}{' ms' * time}\n"
+        return self._normalize_return(str(res), time)
 
 
     def fibo(
@@ -61,21 +80,21 @@ class ConsoleService(ConsoleServiceBase):
             raise ValueError('number too big')
 
         if is_recursive:
-            if time:
-                self._logger.info(f"<time> Find fibonacci of number {num} recursively")
-                res = timeit_once(math_funcs.fibo_recursive, num)
-            else:
-                self._logger.info(f"Find fibonacci of number {num} recursively")
-                res = math_funcs.fibo_recursive(num)
+            res = self._execute_with_timing(
+                math_funcs.fibo_recursive,
+                num,
+                time=time,
+                log_message=f"Find fibonacci of number {num} recursively",
+            )
         else:
-            if time:
-                self._logger.info(f"<time> Find fibonacci of number {num}")
-                res = timeit_once(math_funcs.fibo, num)
-            else:
-                self._logger.info(f"Find fibonacci of number {num}")
-                res = math_funcs.fibo(num)
+            res = self._execute_with_timing(
+                math_funcs.fibo,
+                num,
+                time=time,
+                log_message=f"Find fibonacci of number {num}",
+            )
 
-        return f"{res}{' ms' * time}\n"
+        return self._normalize_return(str(res), time)
 
 
     def bubble(
