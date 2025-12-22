@@ -1,5 +1,7 @@
 from abc import ABC, abstractmethod
-from typing import List
+from typing import List, Literal
+
+from src.enums.stack_actions import StackActions
 
 
 class ConsoleServiceBase(ABC):
@@ -53,4 +55,18 @@ class ConsoleServiceBase(ABC):
     def heap(
             self,
             lst: List[int],
+    ) -> str: ...
+
+    @abstractmethod
+    def stack(
+            self,
+            num: int | None,
+            action: Literal[
+                StackActions.push,
+                StackActions.pop,
+                StackActions.peek,
+                StackActions.is_empty,
+                StackActions.len,
+                StackActions.min,
+            ],
     ) -> str: ...

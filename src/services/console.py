@@ -1,14 +1,17 @@
 from logging import Logger
-from typing import List
+from typing import List, Literal
 
+from src.enums.stack_actions import StackActions
 from src.services.base import ConsoleServiceBase
 from src.common.constants import MATH_FUNCS_NUM_LIMIT
 from src.services import math_funcs, sort_funcs
+from src.services.stack import Stack
 
 
 class ConsoleService(ConsoleServiceBase):
     def __init__(self, logger: Logger):
         self._logger = logger
+        self._stack: Stack = Stack()
 
     def fact(
             self,
@@ -110,3 +113,44 @@ class ConsoleService(ConsoleServiceBase):
         result = sort_funcs.heap_sort(lst)
         self._logger.info(f"Sort {lst} using heap sort")
         return " ".join([str(x) for x in result]) + "\n"
+
+
+    def stack(
+            self,
+            num: int | None,
+            action: Literal[
+                StackActions.push,
+                StackActions.pop,
+                StackActions.peek,
+                StackActions.is_empty,
+                StackActions.len,
+                StackActions.min,
+            ],
+    ) -> str:
+        if isinstance(num, int):
+            self._stack.push(num)
+
+        match action:
+            case StackActions.push:
+                return ""
+
+            case StackActions.pop:
+                if self._stack.is_empty():
+                    raise IndexError("stack is empty")
+                return str(self._stack.pop()) + "\n"
+
+            case StackActions.peek:
+                if self._stack.is_empty():
+                    raise IndexError("stack is empty")
+                return str(self._stack.peek()) + "\n"
+
+            case StackActions.is_empty:
+                return str(self._stack.is_empty()) + "\n"
+
+            case StackActions.len:
+                return str(len(self._stack)) + "\n"
+
+            case StackActions.min:
+                if self._stack.is_empty():
+                    raise IndexError("stack is empty")
+                return str(self._stack.min()) + "\n"

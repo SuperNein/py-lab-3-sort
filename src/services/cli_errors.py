@@ -12,6 +12,7 @@ CLI_ERRORS: Tuple[Type[Exception], ...] = (
     IOError,
     KeyError,
     RuntimeError,
+    IndexError,
 )
 
 @contextmanager

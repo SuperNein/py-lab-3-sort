@@ -8,6 +8,7 @@ from typer import Typer, Context
 
 from src.common.config import LOGGING_CONFIG
 from src.dependencies.container import Container
+from src.enums.stack_actions import StackActions
 from src.services.console import ConsoleService
 from src.services.cli_errors import cli_error_handler
 
@@ -213,6 +214,25 @@ def heap(
     with cli_error_handler(ctx):
         container: Container = get_container()
         data = container.console_service.heap(nums)
+        sys.stdout.write(data)
+
+
+@app.command()
+def stack(
+        ctx: Context,
+        num: int = typer.Argument(
+            None, help="Integer to push to stack"
+        ),
+        action: StackActions = typer.Option(
+            StackActions.push, "-a", "--action", help="Action with stack"
+        ),
+) -> None:
+    """
+    Actions with stack. Only in interactive mode.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.stack(num, action)
         sys.stdout.write(data)
 
 
