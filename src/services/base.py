@@ -25,18 +25,21 @@ class ConsoleServiceBase(ABC):
     def bubble(
             self,
             lst: List[int],
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
     def quick(
             self,
             lst: List[int],
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
     def count(
             self,
             lst: List[int],
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
@@ -44,6 +47,7 @@ class ConsoleServiceBase(ABC):
             self,
             lst: List[int],
             base: int,
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
@@ -51,12 +55,14 @@ class ConsoleServiceBase(ABC):
             self,
             lst: List[float],
             buckets: int | None,
+            time: bool,
     ) -> str: ...
 
     @abstractmethod
     def heap(
             self,
             lst: List[int],
+            time: bool,
     ) -> str: ...
 
     @abstractmethod

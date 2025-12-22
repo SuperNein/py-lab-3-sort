@@ -22,14 +22,18 @@ class ConsoleService(ConsoleServiceBase):
             log_message: str = "",
     ) -> Any:
         if time:
-            self._logger.info("<time> " + log_message)
             res = timeit_once(func, *args)
+            self._logger.info("<time> " + log_message)
         else:
-            self._logger.info(log_message)
             res = func(*args)
+            self._logger.info(log_message)
         return res
 
-    def _normalize_return(self, out: str = "", time: bool = False):
+    def _normalize_return(self, out: Any = "", time: bool = False):
+        if isinstance(out, list):
+            out = " ".join([str(x) for x in out])
+        else:
+            out = str(out)
         return out + " ms" * time + "\n"
 
 
@@ -62,7 +66,7 @@ class ConsoleService(ConsoleServiceBase):
                 log_message=f"Find factorial of number {num}",
             )
 
-        return self._normalize_return(str(res), time)
+        return self._normalize_return(res, time)
 
 
     def fibo(
@@ -94,67 +98,97 @@ class ConsoleService(ConsoleServiceBase):
                 log_message=f"Find fibonacci of number {num}",
             )
 
-        return self._normalize_return(str(res), time)
+        return self._normalize_return(res, time)
 
 
     def bubble(
             self,
             lst: List[int],
+            time: bool,
     ) -> str:
-        result = sort_funcs.bubble_sort(lst)
-        self._logger.info(f"Sort {lst} using bubble sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.bubble_sort,
+            lst,
+            time=time,
+            log_message=f"Sort {lst} using bubble sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def quick(
             self,
             lst: List[int],
+            time: bool,
     ) -> str:
-        result = sort_funcs.quick_sort(lst)
-        self._logger.info(f"Sort {lst} using quick sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.quick_sort,
+            lst,
+            time=time,
+            log_message=f"Sort {lst} using quick sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def count(
             self,
             lst: List[int],
+            time: bool,
     ) -> str:
-        result = sort_funcs.counting_sort(lst)
-        self._logger.info(f"Sort {lst} using counting sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.counting_sort,
+            lst,
+            time=time,
+            log_message=f"Sort {lst} using counting sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def radix(
             self,
             lst: List[int],
             base: int,
+            time: bool,
     ) -> str:
-        result = sort_funcs.radix_sort(lst, base)
-        self._logger.info(f"Sort {lst} using radix sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.radix_sort,
+            lst, base,
+            time=time,
+            log_message=f"Sort {lst} using radix sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def bucket(
             self,
             lst: List[float],
             buckets: int | None,
+            time: bool,
     ) -> str:
         if any(not (0 <= x < 1) for x in lst):
             self._logger.error(f"One of element of {lst} not in range [0, 1)")
             raise ValueError("numbers for sorting not in range [0, 1)")
 
-        result = sort_funcs.bucket_sort(lst, buckets)
-        self._logger.info(f"Sort {lst} using bucket sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.bucket_sort,
+            lst, buckets,
+            time=time,
+            log_message=f"Sort {lst} using bucket sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def heap(
             self,
             lst: List[int],
+            time: bool,
     ) -> str:
-        result = sort_funcs.heap_sort(lst)
-        self._logger.info(f"Sort {lst} using heap sort")
-        return " ".join([str(x) for x in result]) + "\n"
+        res = self._execute_with_timing(
+            sort_funcs.heap_sort,
+            lst,
+            time=time,
+            log_message=f"Sort {lst} using heap sort",
+        )
+        return self._normalize_return(res, time)
 
 
     def stack(
@@ -179,20 +213,20 @@ class ConsoleService(ConsoleServiceBase):
             case StackActions.pop:
                 if self._stack.is_empty():
                     raise IndexError("stack is empty")
-                return str(self._stack.pop()) + "\n"
+                return self._normalize_return(self._stack.pop())
 
             case StackActions.peek:
                 if self._stack.is_empty():
                     raise IndexError("stack is empty")
-                return str(self._stack.peek()) + "\n"
+                return self._normalize_return(self._stack.peek())
 
             case StackActions.is_empty:
-                return str(self._stack.is_empty()) + "\n"
+                return self._normalize_return(self._stack.is_empty())
 
             case StackActions.len:
-                return str(len(self._stack)) + "\n"
+                return self._normalize_return(len(self._stack))
 
             case StackActions.min:
                 if self._stack.is_empty():
                     raise IndexError("stack is empty")
-                return str(self._stack.min()) + "\n"
+                return self._normalize_return(self._stack.min())
