@@ -47,6 +47,10 @@ lab-3-bash
 │           __init__.py
 │           
 └───tests
+        tests_fact.py
+        tests_fibo.py
+        tests_sort.py
+        tests_stack.py
         __init__.py
 ```
 
@@ -58,6 +62,8 @@ sys
 shlex
 typing
 logging
+pytest
+functools
 ```
 
 ---
