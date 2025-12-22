@@ -10,9 +10,13 @@ from src.services.benchmark import timeit_once
 
 
 class ConsoleService(ConsoleServiceBase):
-    def __init__(self, logger: Logger):
+    def __init__(
+            self,
+            logger: Logger,
+            stack : Stack,
+    ):
         self._logger = logger
-        self._stack: Stack = Stack()
+        self._stack: Stack = stack
 
     def _execute_with_timing(
             self,

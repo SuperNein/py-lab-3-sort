@@ -9,14 +9,13 @@ from typer import Typer, Context
 from src.common.config import LOGGING_CONFIG
 from src.dependencies.container import Container
 from src.enums.stack_actions import StackActions
+from src.services.stack import Stack
 from src.services.console import ConsoleService
 from src.services.cli_errors import cli_error_handler
 
-_logger = None
+
 _container = None
-
 app = Typer()
-
 
 def get_container() -> Container:
     """
@@ -34,11 +33,15 @@ def init_container() -> None:
     Initialize global logger and container object if not initialized.
     :return:   None
     """
-    global _logger, _container
+    global _container
     if not isinstance(_container, Container):
         logging.config.dictConfig(LOGGING_CONFIG)
-        _logger = logging.getLogger(__name__)
-        _container = Container(console_service=ConsoleService(logger=_logger))
+        logger = logging.getLogger(__name__)
+        stack = Stack()
+
+        _container = Container(
+            console_service=ConsoleService(logger=logger, stack=stack),
+        )
 
 
 @app.callback()
