@@ -66,11 +66,30 @@ def counting_sort(a: List[int]) -> List[int]:
     return res
 
 
-# ============== ELSE =================
 def radix_sort(a: List[int], base: int = 10) -> List[int]:
-    """Поразрядная сортировка
     """
-    raise NotImplementedError
+    Sort a list of numbers using radix sort.
+    :param a:   list of numbers to sort
+    :param base:
+    :return:   sorted list of numbers
+    """
+    if any((not isinstance(x, int)) for x in a):
+        raise TypeError
+
+    lst = a.copy()
+
+    max_dig = max([len(str(x)) for x in lst])
+    bins = [[] for _ in range(base)]
+
+    for i in range(0, max_dig):
+        for x in lst:
+            dig = (x // base ** i) % base
+            bins[dig].append(x)
+            
+        lst = [x for queue in bins for x in queue]
+        bins = [[] for _ in range(base)]
+        
+    return lst
 
 
 def bucket_sort(a: List[float], buckets: int | None = None) -> List[float]:

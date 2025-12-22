@@ -34,3 +34,10 @@ class ConsoleServiceBase(ABC):
             self,
             lst: List[int],
     ) -> str: ...
+
+    @abstractmethod
+    def radix(
+            self,
+            lst: List[int],
+            base: int,
+    ) -> str: ...

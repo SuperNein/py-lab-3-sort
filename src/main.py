@@ -162,5 +162,24 @@ def count(
         sys.stdout.write(data)
 
 
+@app.command()
+def radix(
+        ctx: Context,
+        nums: List[int] = typer.Argument(
+            ..., help="Integers for sorting"
+        ),
+        base: int = typer.Option(
+            10, "--base", "-b", help="Base number"
+        ),
+) -> None:
+    """
+    Sort integers using radix sort.
+    """
+    with cli_error_handler(ctx):
+        container: Container = get_container()
+        data = container.console_service.radix(nums, base)
+        sys.stdout.write(data)
+
+
 if __name__ == "__main__":
     app()

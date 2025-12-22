@@ -57,7 +57,7 @@ class ConsoleService(ConsoleServiceBase):
             lst: List[int],
     ) -> str:
         result = sort_funcs.bubble_sort(lst)
-        self._logger.info(f"Sort [{lst}] using bubble sort")
+        self._logger.info(f"Sort {lst} using bubble sort")
         return " ".join([str(x) for x in result]) + "\n"
 
 
@@ -66,7 +66,7 @@ class ConsoleService(ConsoleServiceBase):
             lst: List[int],
     ) -> str:
         result = sort_funcs.quick_sort(lst)
-        self._logger.info(f"Sort [{lst}] using quick sort")
+        self._logger.info(f"Sort {lst} using quick sort")
         return " ".join([str(x) for x in result]) + "\n"
 
 
@@ -75,5 +75,15 @@ class ConsoleService(ConsoleServiceBase):
             lst: List[int],
     ) -> str:
         result = sort_funcs.counting_sort(lst)
-        self._logger.info(f"Sort [{lst}] using counting sort")
+        self._logger.info(f"Sort {lst} using counting sort")
+        return " ".join([str(x) for x in result]) + "\n"
+
+
+    def radix(
+            self,
+            lst: List[int],
+            base: int,
+    ) -> str:
+        result = sort_funcs.radix_sort(lst)
+        self._logger.info(f"Sort {lst} using radix sort")
         return " ".join([str(x) for x in result]) + "\n"
