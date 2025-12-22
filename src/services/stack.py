@@ -10,6 +10,9 @@ class Stack:
         :param x:   element to add to the top of the stack
         :return:    None
         """
+        if not isinstance(x, int):
+            raise TypeError(f"Expected int, got {type(x)}")
+
         self.items.append(x)
         if not self.min_stack or x < self.min_stack[-1]:
             self.min_stack.append(x)
