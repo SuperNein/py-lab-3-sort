@@ -144,6 +144,45 @@ def bucket_sort(a: List[float], buckets: int | None = None) -> List[float]:
 
 
 def heap_sort(a: List[int]) -> List[int]:
-    """Heap sort: сначала построение кучи, затем последовательные извлечения.
     """
-    raise NotImplementedError
+    Sort a list of numbers using heap sort.
+    :param a:   list of numbers to sort
+    :return:   sorted list of numbers
+    """
+    if not a:
+        return []
+
+    if not all(isinstance(x, (int, float)) for x in a):
+        raise TypeError(f"expected list of int objects")
+
+    lst = a.copy()
+    n = len(lst)
+
+    def _heapify(ind: int, heap_size: int) -> None:
+        """
+        Revive the max-heap property starting at index ind.
+        :param ind:   index of the root
+        :param heap_size:   size of the heap
+        :return:   None
+        """
+        largest = ind
+        left = 2 * ind + 1
+        right = 2 * ind + 2
+
+        if left < heap_size and lst[left] > lst[largest]:
+            largest = left
+        if right < heap_size and lst[right] > lst[largest]:
+            largest = right
+
+        if largest != ind:
+            lst[ind], lst[largest] = lst[largest], lst[ind]
+            _heapify(largest, heap_size)
+
+    for i in range(n // 2 - 1, -1, -1):
+        _heapify(i, n)
+
+    for i in range(n - 1, 0, -1):
+        lst[0], lst[i] = lst[i], lst[0]
+        _heapify(0, i)
+
+    return lst

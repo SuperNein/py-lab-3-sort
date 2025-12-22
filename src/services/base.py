@@ -48,3 +48,9 @@ class ConsoleServiceBase(ABC):
             lst: List[float],
             buckets: int | None,
     ) -> str: ...
+
+    @abstractmethod
+    def heap(
+            self,
+            lst: List[int],
+    ) -> str: ...

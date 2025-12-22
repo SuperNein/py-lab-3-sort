@@ -101,3 +101,12 @@ class ConsoleService(ConsoleServiceBase):
         result = sort_funcs.bucket_sort(lst, buckets)
         self._logger.info(f"Sort {lst} using bucket sort")
         return " ".join([str(x) for x in result]) + "\n"
+
+
+    def heap(
+            self,
+            lst: List[int],
+    ) -> str:
+        result = sort_funcs.heap_sort(lst)
+        self._logger.info(f"Sort {lst} using heap sort")
+        return " ".join([str(x) for x in result]) + "\n"
